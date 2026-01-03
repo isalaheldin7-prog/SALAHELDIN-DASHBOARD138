@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0b; color: white; }
+        .glass { background: #141416; border: 1px solid rgba(255,255,255,0.05); }
+        .custom-scroll::-webkit-scrollbar { height: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar" class="fixed inset-y-0 right-0 w-64 glass z-50 transform translate-x-full transition-transform duration-300 lg:translate-x-0">
+        <div class="p-6">
+            <h1 class="text-xl font-bold text-green-500 mb-8 flex items-center gap-2">
+                <i data-lucide="trending-up"></i> T-Journal Pro
+            </h1>
+            <nav class="space-y-4">
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-green-500/10 text-green-500"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition"><i data-lucide="plus-circle"></i> Add Trade</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition"><i data-lucide="history"></i> History</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition"><i data-lucide="calendar"></i> Calendar</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition"><i data-lucide="newspaper"></i> News</a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition"><i data-lucide="settings"></i> Settings</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="lg:mr-64 p-4 md:p-8">
+        
+        <div class="flex justify-between items-center mb-10">
+            <button class="lg:hidden p-2 glass rounded-lg" onclick="toggleSidebar()">
+                <i data-lucide="menu"></i>
+            </button>
+            <h2 class="text-2xl font-bold">لوحة التحكم | Dashboard</h2>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-400">Account: 100K Challenge</span>
+                <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500 font-bold">M</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass p-6 rounded-3xl">
+                <div class="flex justify-between text-gray-400 text-sm mb-2"><span>Current Balance</span> <i data-lucide="wallet" class="w-4"></i></div>
+                <div class="text-3xl font-bold text-green-500">$100,150.00</div>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <div class="flex justify-between text-gray-400 text-sm mb-2"><span>Daily DD Remaining</span> <i data-lucide="alert-triangle" class="w-4"></i></div>
+                <div class="text-3xl font-bold text-red-500">$5,000.00</div>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <div class="flex justify-between text-gray-400 text-sm mb-2"><span>Target Remaining</span> <i data-lucide="target" class="w-4"></i></div>
+                <div class="text-3xl font-bold text-blue-500">$9,850.00</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 glass rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-bold flex items-center gap-2 italic text-orange-500"><i data-lucide="zap"></i> أخبار Investing المباشرة</h3>
+                    <a href="https://sa.investing.com/news/most-popular-news" target="_blank" class="text-xs text-gray-500 hover:underline">المصدر: Investing.com</a>
+                </div>
+                <div class="space-y-4" id="news-container">
+                    <div class="p-4 bg-white/5 rounded-2xl border-r-4 border-red-500 flex justify-between items-center">
+                        <div class="text-right">
+                            <h4 class="font-bold text-sm">بيانات التضخم الأمريكية (CPI)</h4>
+                            <p class="text-[10px] text-gray-500 italic">US Consumer Price Index (CPI) Data</p>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-red-500 text-[10px] font-bold block">HIGH IMPACT</span>
+                            <span class="text-gray-500 text-[10px]">16:30 • USD</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-2xl border-r-4 border-orange-500 flex justify-between items-center">
+                        <div class="text-right">
+                            <h4 class="font-bold text-sm">مخزون النفط الأمريكي الخام</h4>
+                            <p class="text-[10px] text-gray-500 italic">Crude Oil Inventories</p>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-orange-500 text-[10px] font-bold block">MEDIUM IMPACT</span>
+                            <span class="text-gray-500 text-[10px]">18:00 • USD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-6">
+                <h3 class="font-bold mb-6 flex items-center gap-2"><i data-lucide="bar-chart-2"></i> الإحصائيات</h3>
+                <div class="space-y-4 text-sm">
+                    <div class="flex justify-between border-b border-white/5 pb-2"><span>Win Rate</span> <span class="text-green-500 font-bold">100%</span></div>
+                    <div class="flex justify-between border-b border-white/5 pb-2"><span>Largest Win</span> <span class="text-green-500">+$150.00</span></div>
+                    <div class="flex justify-between border-b border-white/5 pb-2"><span>Most Session</span> <span>NY</span></div>
+                    <div class="flex justify-between"><span>Account %</span> <span class="text-blue-500">+0.15%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 glass rounded-3xl p-8">
+            <h3 class="text-xl font-bold mb-8 flex items-center gap-2"><i data-lucide="plus-circle"></i> إضافة صفقة جديدة (20 حقل)</h3>
+            <form class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div><label class="text-xs text-gray-400 block mb-2">التاريخ</label><input type="date" class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:border-green-500"></div>
+                <div><label class="text-xs text-gray-400 block mb-2">الزوج</label><input type="text" placeholder="XAUUSD" class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:border-green-500"></div>
+                <div><label class="text-xs text-gray-400 block mb-2">النوع</label><select class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm"><option>Buy</option><option>Sell</option></select></div>
+                <div><label class="text-xs text-gray-400 block mb-2">سعر الدخول</label><input id="entry" type="number" step="any" class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm"></div>
+                <div><label class="text-xs text-gray-400 block mb-2">الستوب لوز (SL)</label><input id="sl" type="number" step="any" class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm"></div>
+                <div><label class="text-xs text-gray-400 block mb-2">سعر الخروج</label><input id="exit" type="number" step="any" class="w-full bg-[#1c1c1f] border border-white/10 rounded-xl p-3 text-sm"></div>
+                <div><label class="text-xs text-gray-400 block mb-2 italic">P/L يدوي (أولوية)</label><input id="manual-pl" type="number" placeholder="اتركه للحساب التلقائي" class="w-full bg-[#1c1c1f] border border-white/20 rounded-xl p-3 text-sm outline-none focus:ring-1 ring-orange-500"></div>
+                <div><label class="text-xs text-gray-400 block mb-2 italic text-green-500">RR النتيجة</label><div id="rr-result" class="p-3 text-sm font-bold">1:0.00</div></div>
+                <div class="md:col-span-4"><button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-black font-bold py-4 rounded-2xl transition-all shadow-lg shadow-green-500/20">حفظ الصفقة في التاريخ والتقويم</button></div>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        // RR Calculation Logic
+        const entryInp = document.getElementById('entry');
+        const slInp = document.getElementById('sl');
+        const exitInp = document.getElementById('exit');
+        const rrResult = document.getElementById('rr-result');
+
+        function updateRR() {
+            const entry = parseFloat(entryInp.value);
+            const sl = parseFloat(slInp.value);
+            const exit = parseFloat(exitInp.value);
+
+            if(entry && sl && exit) {
+                const risk = Math.abs(entry - sl);
+                const reward = Math.abs(exit - entry);
+                const rr = (reward / risk).toFixed(2);
+                rrResult.innerText = `1:${rr}`;
+                if(rr >= 3) rrResult.className = "p-3 text-sm font-bold text-yellow-500 animate-pulse";
+                else rrResult.className = "p-3 text-sm font-bold text-green-500";
+            }
+        }
+
+        [entryInp, slInp, exitInp].forEach(el => el.addEventListener('input', updateRR));
+    </script>
+</body>
+</html>
